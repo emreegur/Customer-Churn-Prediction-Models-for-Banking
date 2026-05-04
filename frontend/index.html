@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Churn Model Selector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Customer <span class="highlight">Churn Prediction</span> Models for <span class="highlight">Banking
+                </span></h1>
+            <p>Optimize your retention strategy by selecting the most cost-effective prediction model.</p>
+        </header>
+
+        <div class="features-section glass-panel" style="margin-bottom: 2rem; padding: 1.5rem 2.5rem;">
+            <h2 style="font-size: 1.2rem; margin-bottom: 1rem;">Analyzed Customer Parameters <small
+                    style="font-weight:normal; font-size:0.8rem; color:var(--text-secondary); margin-left:10px;">(Click
+                    a model to see its ranking)</small></h2>
+            <div id="features-container" class="features-pill-container"
+                style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+
+        <div class="input-section glass-panel">
+            <h2>Business Parameters</h2>
+            <form id="evaluation-form">
+                <div class="input-group">
+                    <label for="campaign-budget">Campaign Budget per Customer ($)</label>
+                    <input type="number" id="campaign-budget" value="50" min="0" step="1" required>
+                    <small>Retention cost per predicted churner.</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="churn-cost">Cost of Churn ($)</label>
+                    <input type="number" id="churn-cost" value="500" min="0" step="1" required>
+                    <small>Financial loss per missed customer.</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="total-customers">Total Number of Customers</label>
+                    <input type="number" id="total-customers" value="100000" min="1" step="1" required>
+                    <small>Total customer base to scale results.</small>
+                </div>
+
+                <button type="submit" class="btn-primary">Evaluate Models</button>
+            </form>
+            <div class="strategy-assistant glass-panel"
+                style="padding: 1rem; border-radius: 12px; margin-top: 1.5rem; background: rgba(59, 130, 246, 0.1);">
+                <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 600;">
+                    UNDECIDED? CHOOSE YOUR STRATEGY:</div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button class="strategy-btn" data-strategy="aggressive" title="Aggressive Retention">🚀 Unlimited
+                        Budget or CPR is so Low</button>
+                    <button class="strategy-btn" data-strategy="balanced" title="Optimal Balance">⚖️ Balanced</button>
+                    <button class="strategy-btn" data-strategy="conservative" title="Cost Conscious">💰 Budget
+                        Friendly or CPR is so High</button>
+                </div>
+            </div>
+
+            <div id="results-section" class="results-section hidden">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                    <h2 style="margin: 0;">Model Evaluation Results</h2>
+                </div>
+                <div id="mock-warning" class="warning-banner hidden">
+                    ⚠️ No models or test data found. Showing simulation with mock data.
+                </div>
+
+                <div id="models-container" class="models-grid">
+                    <!-- Model cards will be injected here -->
+                </div>
+            </div>
+        </div>
+
+        <script src="app.js"></script>
+</body>
+
+</html>
