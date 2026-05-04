@@ -1,0 +1,10 @@
+XGB Final Results
+Threshold: 0.669691264629364
+              precision    recall  f1-score   support
+
+           0       0.95      0.97      0.96     86430
+           1       0.80      0.70      0.75     13570
+
+    accuracy                           0.94    100000
+   macro avg       0.88      0.84      0.86    100000
+weighted avg       0.93      0.94      0.93    100000
